@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<title>玉里小築｜民宿官網</title>
+<meta name="claude:search" content="民宿官方網站，介紹民宿特色、房型與價格、設施，並提供訂房諮詢表單。擁有者登入後可從後台新增、修改、刪除房型並更新網站內容。深藍與銅金配色，適合手機瀏覽。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--ink:#1d2a3f;--mute:#5b6678;--brass:#9c7424;--line:#d8dfdc;--hero:#1d2a3f;--hero-ink:#f2f5f3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101722;--card:#18212f;--ink:#e8edf0;--mute:#9aa6b6;--brass:#d2a64d;--line:#2a3547;--hero:#0b111a;--hero-ink:#e8edf0}}
+:root[data-theme="dark"]{--bg:#101722;--card:#18212f;--ink:#e8edf0;--mute:#9aa6b6;--brass:#d2a64d;--line:#2a3547;--hero:#0b111a;--hero-ink:#e8edf0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 "Noto Sans TC",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:18px;justify-content:flex-end;padding:14px 20px;max-width:960px;margin:0 auto;font-size:15px}
+nav a{text-decoration:none;color:var(--hero-ink);opacity:.85}
+header{background:var(--hero);color:var(--hero-ink)}
+.hero{padding:56px 0 72px}
+.hero h1{font-size:clamp(40px,10vw,76px);font-weight:700;letter-spacing:.12em}
+.hero p{max-width:30em;margin:20px 0 28px;opacity:.85}
+.btn{display:inline-block;background:var(--brass);color:#fff;padding:12px 26px;border-radius:4px;text-decoration:none;font-weight:500;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+section{padding:56px 0}
+h2{font-size:28px;margin-bottom:20px}
+.lead{max-width:34em;color:var(--mute)}
+.rooms{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:24px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.room .pic{height:120px;background:linear-gradient(135deg,#3b5878,#1d2a3f)}
+.room:nth-child(3n+2) .pic{background:linear-gradient(135deg,#6b8f86,#2f4d4a)}
+.room:nth-child(3n) .pic{background:linear-gradient(135deg,#b08a3e,#6d5320)}
+.room .b{padding:18px}
+.room p{margin:6px 0;color:var(--mute);font-size:15px}
+.price{color:var(--brass)!important;font-weight:500;font-size:18px!important}
+ul.fac{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px}
+ul.fac li{padding:10px 0;border-bottom:1px solid var(--line)}
+.book{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+form{display:grid;gap:14px;max-width:460px}
+label{display:grid;gap:4px;font-size:15px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.contact p{margin:4px 0}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+#adminBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:none}
+body.admin #adminBtn{display:block}
+#panel{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 0 calc(40px + env(safe-area-inset-bottom,0px));display:none}
+#panel.open{display:block}
+#panel h2{font-size:22px;margin:28px 0 12px}
+.grid{display:grid;gap:12px;max-width:560px}
+.rbox{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:10px;max-width:560px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#msg{color:var(--mute);font-size:14px}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style></head>
+<body class="">
+<header>
+  <nav aria-label="主選單"><a href="#rooms">房型</a><a href="#facilities">設施</a><a href="#book">訂房</a><a href="#contact">聯絡</a></nav>
+  <div class="wrap hero">
+    <h1 id="name"></h1>
+    <p id="tag"></p>
+    <a class="btn" href="#book">詢問空房</a>
+  </div>
+</header>
+
+<main>
+<section id="about"><div class="wrap"><h2>關於我們</h2><p class="lead" id="aboutText"></p></div></section>
+<section id="rooms"><div class="wrap"><h2>房型與價格</h2><div class="rooms" id="roomList" data-render=""></div></div></section>
+<section id="facilities"><div class="wrap">
+  <h2>設施與服務</h2>
+  <ul class="fac"><li>每日早餐</li><li>免費 Wi-Fi</li><li>免費停車</li><li>公共廚房</li><li>行李寄放</li><li>接送服務（需預約）</li></ul>
+</div></section>
+<section id="book" class="book"><div class="wrap">
+  <h2>訂房諮詢</h2>
+  <p class="lead">填寫後會開啟你的電子郵件，直接寄給我們。我們會在一天內回覆。</p>
+  <form id="f">
+    <label>姓名<input name="name" required="" autocomplete="name"></label>
+    <label>入住日期<input type="date" name="in" required=""></label>
+    <label>退房日期<input type="date" name="out" required=""></label>
+    <label>房型<select name="room" id="roomSel" data-render=""></select></label>
+    <label>備註<textarea name="note" rows="3"></textarea></label>
+    <button class="btn" type="submit">寄出訂房詢問</button>
+  </form>
+</div></section>
+<section id="contact" class="contact"><div class="wrap">
+  <h2>聯絡我們</h2>
+  <p id="cPhone"></p><p id="cLine"></p><p id="cMail"></p><p id="cAddr"></p>
+</div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<button class="btn" id="adminBtn" type="button">管理後台</button>
+<div id="panel" role="dialog" aria-label="管理後台" class=""><div class="wrap" id="panelBody" data-render=""></div></div>
+
+<script type="application/json" id="data">{"bg":"","hero":"","name":"玉里小築","tagline":"位在花蓮玉里的小民宿。早晨看縱谷的稻田，夜裡聽小鎮安靜下來，回到像家一樣的地方休息。","about":"我們在花蓮玉里經營這間小民宿。每位旅客都由我們親自接待，也會分享附近的景點、溫泉與早餐店。","phone":"0900-000-000","line":"@minsu","email":"hello@example.com","address":"花蓮縣玉里鎮（請填入完整地址）","rooms":[{"id":"r1","name":"雙人房","cap":2,"price":2800,"desc":"一張雙人床，附景觀陽台"},{"id":"r2","name":"四人房","cap":4,"price":4600,"desc":"兩張雙人床，適合家庭或朋友出遊"},{"id":"r3","name":"和室通鋪","cap":6,"price":6000,"desc":"榻榻米通鋪，適合小團體"},{"id":"r1796748318871","name":"新房型","cap":2,"price":3000,"desc":""}]}</script>
+<script>
+var S=JSON.parse(document.getElementById('data').textContent);
+var $=function(id){return document.getElementById(id)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function money(n){return 'NT$ '+Number(n||0).toLocaleString('en-US')}
+
+function lum(h){var m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return null;var n=parseInt(m[1],16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255}
+function applyTheme(){
+  var r=document.documentElement.style,b=lum(S.bg),h=lum(S.hero);
+  ['--bg','--ink','--mute','--card','--line','--brass','--hero','--hero-ink'].forEach(function(k){r.removeProperty(k)});
+  if(b!==null){r.setProperty('--bg',S.bg);
+    if(b>.5){r.setProperty('--ink','#1d2a3f');r.setProperty('--mute','#4f5a6c');r.setProperty('--card','#ffffff');r.setProperty('--line','rgba(0,0,0,.14)');r.setProperty('--brass','#8a6418')}
+    else{r.setProperty('--ink','#eef1f4');r.setProperty('--mute','#aab4c2');r.setProperty('--card','rgba(255,255,255,.07)');r.setProperty('--line','rgba(255,255,255,.18)');r.setProperty('--brass','#d2a64d')}}
+  if(h!==null){r.setProperty('--hero',S.hero);r.setProperty('--hero-ink',h>.5?'#1d2a3f':'#f2f5f3')}
+}
+function renderSite(){applyTheme();
+  $('name').textContent=S.name;$('tag').textContent=S.tagline;$('aboutText').textContent=S.about;
+  $('cPhone').textContent='電話：'+S.phone;$('cLine').textContent='LINE：'+S.line;
+  $('cMail').textContent='Email：'+S.email;$('cAddr').textContent='地址：'+S.address;
+  $('foot').textContent='© 2026 '+S.name;
+  var list=$('roomList');list.textContent='';
+  var sel=$('roomSel');sel.textContent='';
+  if(!S.rooms.length){list.appendChild(el('p','lead','房型準備中，歡迎直接來信或來電詢問。'))}
+  S.rooms.forEach(function(r){
+    var a=el('article','room');a.appendChild(el('div','pic'));
+    var b=el('div','b');b.appendChild(el('h3',null,r.name));
+    b.appendChild(el('p',null,'可住 '+r.cap+' 人'));
+    if(r.desc)b.appendChild(el('p',null,r.desc));
+    b.appendChild(el('p','price',money(r.price)+' 起／晚'));
+    a.appendChild(b);list.appendChild(a);
+    var o=document.createElement('option');o.textContent=r.name;sel.appendChild(o);
+  });
+}
+
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(e.target);
+  var body='姓名：'+d.get('name')+'\n入住：'+d.get('in')+'\n退房：'+d.get('out')+'\n房型：'+d.get('room')+'\n備註：'+d.get('note');
+  location.href='mailto:'+S.email+'?subject='+encodeURIComponent('訂房詢問')+'&body='+encodeURIComponent(body);
+});
+
+/* ---------- admin (owner/editors only) ---------- */
+function field(label,val,onInput,type){
+  var l=el('label',null,label);var i=document.createElement(type==='area'?'textarea':'input');
+  if(type==='number')i.type='number';if(type==='area')i.rows=3;
+  i.value=val;i.addEventListener('input',function(){onInput(i.value);renderSite()});
+  l.appendChild(i);return l;
+}
+function renderPanel(){
+  var p=$('panelBody');p.textContent='';
+  p.appendChild(el('h2',null,'管理後台'));
+  p.appendChild(el('p','lead','修改後按「儲存並發布」，網站才會更新。'));
+  p.appendChild(el('h2',null,'基本資料'));
+  var g=el('div','grid');
+  [['民宿名稱','name'],['一句話介紹','tagline','area'],['關於我們','about','area'],['電話','phone'],['LINE','line'],['Email（接收訂房詢問）','email'],['地址','address']].forEach(function(x){
+    g.appendChild(field(x[0],S[x[1]],function(v){S[x[1]]=v},x[2]));
+  });
+  p.appendChild(g);
+  p.appendChild(el('h2',null,'外觀顏色'));
+  function sw(label,key,dflt,presets){
+    var box=el('div','rbox');box.appendChild(el('strong',null,label));
+    var row=el('div','row');var ci=document.createElement('input');
+    presets.forEach(function(c){var s=el('button');s.type='button';s.setAttribute('aria-label',c);
+      s.style.cssText='width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;background:'+c;
+      s.addEventListener('click',function(){S[key]=c;ci.value=c;renderSite()});row.appendChild(s)});
+    ci.type='color';ci.value=S[key]||dflt;ci.setAttribute('aria-label','自選顏色');ci.style.cssText='width:56px;height:40px;padding:2px';
+    ci.addEventListener('input',function(){S[key]=ci.value;renderSite()});row.appendChild(ci);
+    var rs=el('button','btn alt','恢復預設');rs.type='button';
+    rs.addEventListener('click',function(){S[key]='';ci.value=dflt;renderSite()});row.appendChild(rs);
+    box.appendChild(row);p.appendChild(box);
+  }
+  sw('網頁背景色','bg','#f2f5f3',['#f2f5f3','#f4efe6','#e6efe3','#14213a','#2b2b2b']);
+  sw('頂部橫幅色','hero','#1d2a3f',['#1d2a3f','#24432f','#5a2a2e','#7a5a1f','#2b2b2b']);
+  p.appendChild(el('h2',null,'房型'));
+  S.rooms.forEach(function(r,idx){
+    var b=el('div','rbox');
+    b.appendChild(field('房型名稱',r.name,function(v){r.name=v}));
+    var row=el('div','row');
+    var c=field('可住人數',r.cap,function(v){r.cap=Number(v)},'number');
+    var m=field('每晚價格（元）',r.price,function(v){r.price=Number(v)},'number');
+    c.style.flex=m.style.flex='1';row.appendChild(c);row.appendChild(m);b.appendChild(row);
+    b.appendChild(field('說明',r.desc,function(v){r.desc=v},'area'));
+    var del=el('button','btn alt','刪除此房型');del.type='button';
+    del.addEventListener('click',function(){
+      if(del.dataset.s){S.rooms.splice(idx,1);renderSite();renderPanel()}
+      else{del.dataset.s=1;del.textContent='再按一次確定刪除'}
+    });
+    b.appendChild(del);p.appendChild(b);
+  });
+  var add=el('button','btn alt','＋ 新增房型');add.type='button';
+  add.addEventListener('click',function(){S.rooms.push({id:'r'+Date.now(),name:'新房型',cap:2,price:3000,desc:''});renderSite();renderPanel()});
+  p.appendChild(add);
+  var bar=el('div','bar');
+  var save=el('button','btn','儲存並發布');save.type='button';
+  var close=el('button','btn alt','關閉');close.type='button';
+  var msg=el('span');msg.id='msg';
+  save.addEventListener('click',function(){publish(msg)});
+  close.addEventListener('click',function(){$('panel').classList.remove('open')});
+  bar.appendChild(save);bar.appendChild(close);bar.appendChild(msg);p.appendChild(bar);
+}
+function build(){
+  var c=document.documentElement.cloneNode(true);
+  c.querySelectorAll('[data-render],#roomList').forEach(function(n){n.textContent=''});
+  c.querySelector('body').className='';c.removeAttribute('style');
+  c.querySelector('#panel').className='';
+  c.querySelector('title').textContent=S.name+'｜民宿官網';
+  ['name','tag','aboutText','cPhone','cLine','cMail','cAddr','foot'].forEach(function(id){c.querySelector('#'+id).textContent=''});
+  c.querySelector('#data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n'+c.outerHTML;
+}
+async function publish(msg){
+  msg.textContent='發布中…';
+  try{
+    var a=await claude.use('artifact');
+    if(!a){msg.textContent='目前無法發布，請稍後再試。';return}
+    await a.publish(build());
+  }catch(e){msg.textContent='發布失敗：'+(e&&e.message?e.message:'請再試一次')}
+}
+renderSite();
+(async function(){
+  try{
+    if(!window.claude)return;
+    var u=await claude.use('user');
+    if(u&&await u.canEdit()){
+      document.body.classList.add('admin');
+      $('adminBtn').addEventListener('click',function(){renderPanel();$('panel').classList.add('open')});
+    }
+  }catch(e){}
+})();
+</script>
+
+
+</body></html>
